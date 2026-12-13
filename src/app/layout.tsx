@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next, Big_Shoulders, Silkscreen } from "next/font/google";
 import "./globals.css";
+import "./folio.css";
 
 const display = Big_Shoulders({
   variable: "--font-display",

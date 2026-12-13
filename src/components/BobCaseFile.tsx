@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
-  CLIENT,
   COMMUNICATION,
   PIPELINE,
   TOOLING,
@@ -15,38 +14,40 @@ import {
   BOB_SITE_SSL_OK,
 } from "@/content/bobCaseFile";
 
-function Label({ n, children }: { n: string; children: ReactNode }) {
+function SiteGallery() {
+  const [side, setSide] = useState<"after" | "before">("after");
+  const [index, setIndex] = useState(0);
+  const shots = WORK.filter((item) => item.side === side);
+  const photo = shots[index];
   return (
-    <p className="px-label mb-4 text-[12px] text-lavender">
-      {n} &middot; {children}
-    </p>
-  );
-}
-
-function Shot({ w }: { w: (typeof WORK)[number] }) {
-  return (
-    <figure className="mb-3 overflow-hidden border border-indigo">
-      <Image
-        src={w.src}
-        alt={w.alt}
-        width={w.width}
-        height={w.height}
-        loading="lazy"
-        sizes="(min-width: 768px) 360px, calc(100vw - 2rem)"
-        className={`h-auto bg-deep ${w.phone ? "mx-auto w-full max-w-[200px]" : "w-full"}`}
-      />
-      <figcaption className="px-2.5 py-2 text-[13px] leading-snug text-mist">{w.caption}</figcaption>
-    </figure>
-  );
-}
-
-function Side({ side, title, note }: { side: "before" | "after"; title: string; note: string }) {
-  return (
-    <div className="min-w-0">
-      <h3 className="px-label mb-1 text-[12px] text-lavender">{title}</h3>
-      <p className="mb-3 text-[13px] text-mist">{note}</p>
-      {WORK.filter((w) => w.side === side).map((w) => <Shot key={w.src} w={w} />)}
-    </div>
+    <section aria-label="Website comparison" className="site-gallery">
+      <div className="shot-controls">
+        <div>{(["before", "after"] as const).map((value) => (
+          <button type="button" key={value} aria-pressed={side === value} onClick={() => {
+            if (side === value) return;
+            const match = ["home", "services", "networking", "footer"].find(k => photo.src.includes(k));
+            setIndex(match ? Math.max(0, WORK.filter(s => s.side === value).findIndex(s => s.src.includes(match))) : 0);
+            setSide(value);
+          }}>{value === "after" ? "After" : "Before"}</button>
+        ))}</div>
+        <div>
+          <button type="button" aria-label="Previous screenshot" onClick={() => setIndex((index + shots.length - 1) % shots.length)}>←</button>
+          <span aria-live="polite">{index + 1} / {shots.length}</span>
+          <button type="button" aria-label="Next screenshot" onClick={() => setIndex((index + 1) % shots.length)}>→</button>
+        </div>
+      </div>
+      <figure>
+        <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${photo.alt}`}>
+          <Image unoptimized src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} className="h-full w-full object-contain" />
+        </a>
+        <figcaption>{photo.caption}</figcaption>
+      </figure>
+      <div className="shot-strip">
+        {shots.map((s, i) => <button type="button" key={s.src} aria-label={s.caption} aria-pressed={index === i} onClick={() => setIndex(i)}>
+          <Image unoptimized src={s.src} alt="" width={s.width} height={s.height} className="h-full w-full object-cover object-top" />
+        </button>)}
+      </div>
+    </section>
   );
 }
 
@@ -130,11 +131,11 @@ export function BobCaseFile({
           entered ? "opacity-100 duration-200 delay-150" : "opacity-0 duration-100"
         }`}
       >
-        <div className="px-frame mx-auto max-w-3xl bg-void p-5 sm:p-8">
-          <div className="mb-8 flex items-start justify-between gap-4">
+        <div className="folio bob-story mx-auto max-w-3xl bg-void p-5 sm:p-8">
+          <div className="mb-5 flex items-start justify-between gap-4">
             <div>
-              <p className="px-label text-[12px] text-lavender">Client work · Bob The Tech Guy</p>
-              <h2 className="mt-2 font-display text-[34px] font-extrabold uppercase leading-none text-starlight sm:text-[44px]">Case file</h2>
+              <p className="px-label text-[12px] text-lavender">Freelance software engineer · Aug 2026 – present</p>
+              <h2 className="mt-2 font-display text-[34px] font-extrabold uppercase leading-none text-starlight sm:text-[44px]">Bob The Tech Guy</h2>
             </div>
             <button
               ref={closeRef}
@@ -146,20 +147,15 @@ export function BobCaseFile({
             </button>
           </div>
 
+          <p className="story-lead">Bob repairs computers in Virginia and New Jersey. I rebuilt his WordPress site so customers could find their town, check what he fixes and call him from a phone.</p>
+          <SiteGallery />
           <section className="mb-10">
-            <Label n="01">THE CLIENT</Label>
-            <div className="space-y-3 text-[16px] leading-[1.6] text-mist">
-              {CLIENT.map((p) => <p key={p}>{p}</p>)}
-            </div>
-          </section>
-
-          <section className="mb-10">
-            <Label n="02">AMAZON OPERATIONS</Label>
+            <h3>Running the Amazon store</h3>
             <div className="space-y-3 text-[16px] leading-[1.6] text-mist">
               <p>Bob and his wife used to check three separate tools to decide what to reorder and which prices to review. I built a Python pipeline that combines exports from Seller Central, 3PMercury and SmartRepricer into one interactive JavaScript dashboard.</p>
-              <p>They can filter tasks by priority, category and frequency. The pricing tool checks product costs and price limits before recommending changes. Automating pricing reviews and reorder alerts saves the business over $4,000 a month.</p>
+              <p>The dashboard shows what needs attention first. It flags stock that needs reordering and checks new prices against costs. Bob and his wife save over $4,000 a month with those checks automated.</p>
             </div>
-            <p className="mt-5 mb-3 text-sm text-lavender">Dashboard demos with sample data. Open either image for a closer look.</p>
+            <p className="mt-5 mb-3 text-sm text-lavender">These screenshots use sample data. Select one to see it full size.</p>
             {[
               { id: "priorities", height: 810, alt: "Priorities dashboard with filters and a ranked list of stock and pricing tasks", caption: "Priorities · A sold-out item and a price below break-even move to the top of the queue." },
               { id: "stock", height: 902, alt: "Stock watch with days to the next storage fee and remaining days of supply", caption: "Stock watch · Compare storage deadlines with sales pace, inbound units and days of stock left." },
@@ -172,9 +168,8 @@ export function BobCaseFile({
               </figure>
             ))}
           </section>
-
-          <section className="mb-10">
-            <Label n="03">COMMUNICATION</Label>
+          <details className="story-detail">
+            <summary>Working with Bob</summary>
             <div className="grid gap-3 sm:grid-cols-2">
               {COMMUNICATION.map((c) => (
                 <div key={c.title} className="border border-indigo bg-deep px-4 py-4">
@@ -183,10 +178,9 @@ export function BobCaseFile({
                 </div>
               ))}
             </div>
-          </section>
-
-          <section className="mb-10">
-            <Label n="04">DEVELOPMENT LIFECYCLE</Label>
+          </details>
+          <details className="story-detail">
+            <summary>How I ship changes</summary>
             <ol className="grid gap-2 sm:grid-cols-4">
               {PIPELINE.map((s, i) => (
                 <li
@@ -200,10 +194,9 @@ export function BobCaseFile({
                 </li>
               ))}
             </ol>
-          </section>
-
-          <section className="mb-10">
-            <Label n="05">TOOLING</Label>
+          </details>
+          <details className="story-detail">
+            <summary>Tools I used</summary>
             <div className="grid gap-3 sm:grid-cols-3">
               {TOOLING.map((t) => (
                 <div key={t.name} className="border border-indigo px-4 py-3">
@@ -213,19 +206,10 @@ export function BobCaseFile({
               ))}
             </div>
             <p className="mt-3 text-[13px] text-mist">{AI_NOTE}</p>
-          </section>
+          </details>
 
-          <section className="mb-10">
-            <Label n="06">THE WORK</Label>
-            <div className="grid gap-6 md:grid-cols-[1fr_1px_1fr] md:gap-5">
-              <Side side="before" title="BEFORE" note="The old site" />
-              <div aria-hidden="true" className="h-px bg-indigo md:h-auto md:w-px" />
-              <Side side="after" title="AFTER" note="The new site" />
-            </div>
-          </section>
-
-          <section className="mb-10">
-            <Label n="07">RESULTS</Label>
+          <section className="mt-8">
+            <h3>Website results</h3>
             <div className="grid gap-3 sm:grid-cols-3">
               {RESULTS.map((r) => (
                 <div key={r.label} className="border border-indigo px-4 py-4">

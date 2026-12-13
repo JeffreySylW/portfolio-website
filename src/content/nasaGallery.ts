@@ -21,7 +21,7 @@ export const SECTIONS: Section[] = [
   {
     heading: "Overview",
     paragraphs: [
-      "During my Amentum internship at NASA Langley, I proposed interface upgrades in team design sessions and reviewed functional and non-functional requirements with clients and test engineers.",
+      "Engineers had more signals coming in than they could fit on screen. I proposed upgrades in design sessions and reviewed functional and non-functional requirements with the team. I built the display so each engineer could choose which signals to watch without changing the code.",
     ],
   },
   {
@@ -45,23 +45,19 @@ export const SECTIONS: Section[] = [
   {
     heading: "Side quest 1: wind tunnel surveillance system",
     paragraphs: [
-      "Goal: a system combining live video with real-time test data in the lab room. Two cameras on the test section, at different angles, feed a hardware multiview (split-screen display).",
-      "A dedicated Linux system reads sensor data (pressure, temperature, Mach number; for the demo, date and time) and overlays it on the video as text tags. A Mac Mini is the dedicated recording station, storing a video log per test run in multiple formats.",
-      "Remote Desktop streams the main display, so anyone on the lab network can watch the experiment from their workstation.",
+      "We combined two camera angles with live test data on a split screen. For the lab demo, a Linux system overlaid the date and time on the video. We recorded each run so the team could review it later.",
     ],
   },
   {
     heading: "Side quest 2: cable labelling",
     paragraphs: [
-      "The equipment rack wiring had grown complex, and tracing one cable across the lab was slow, especially for permanent staff.",
-      "I labelled Ethernet and power cables at both ends, each end naming what it connects to. That creates a map of the physical network that makes troubleshooting faster and reduces the risk of unplugging something critical.",
+      "Tracing a cable from the equipment rack to a device across the room took too long. I labelled both ends of each cable with the device it connected to.",
     ],
   },
   {
     heading: "Makerspace",
     paragraphs: [
-      "My first-ever 3D print gave me a warning, and it was a learning experience.",
-      "Thanks to Ian, I learned the entire 3D printing workflow. This included hands-on experience with the printers, from getting the STL file, to loading different types of filament to troubleshooting prints to minimize errors and ensure a successful result.",
+      "My first 3D print came with a warning. Ian walked me through the process, from loading the filament to figuring out what went wrong with a print.",
     ],
   },
   {

@@ -1,0 +1,66 @@
+.folio {
+  --ink:#f3f3ed; --muted:#aebacb; --rule:#313946;
+  background:#111720; border:1px solid var(--rule); color:var(--ink);
+  border-radius:14px; padding:clamp(21px,4vw,42px); line-height:1.55;
+  box-shadow:0 25px 90px #03050b88; scrollbar-color:#536071 transparent;
+}
+.folio::backdrop {background:#050914b8;backdrop-filter:blur(5px)}
+.folio h2,.folio h3,.folio .px-label,.folio figcaption,.folio .font-display {
+  text-transform:none;letter-spacing:normal;font-family:var(--font-body),sans-serif;
+}
+.folio h2 {font-size:clamp(29px,4.4vw,46px);font-weight:650;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+.folio h3,.folio summary {font-weight:600;font-size:21px;line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
+.folio h3 {margin:0 0 10px}
+.folio .px-label,.folio figcaption,.folio .text-lavender,.role-line {color:var(--muted);font-size:14px;line-height:1.45}
+.folio .text-mist,.story-lead {color:#d6deea;font-size:17px;line-height:1.55;text-wrap:pretty}
+.folio-top {display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.folio .planet-mark,.bob-story>div:first-child>div:before {display:block;content:"";width:48px;height:48px;background-size:cover;background-position:center;border-radius:50%;image-rendering:pixelated}
+.bob-story>div:first-child>div:before {background-image:url(/textures/planets/bob.webp);margin-bottom:18px}
+.nasa-story .planet-mark {background-image:url(/textures/planets/nasa.webp);margin-bottom:18px}
+.folio button.px-label {border:0;padding:9px 5px;color:#ced6df;white-space:nowrap}
+.folio :focus-visible {outline:2px solid #aad4ee;outline-offset:2px}
+.folio button:hover,.folio summary:hover {color:white;cursor:pointer}
+.folio figure,.folio .border {border:0;background:transparent}
+.folio figure img,.folio figure,.nasa-lead button {border-radius:6px}
+.folio figcaption {padding:10px 0}
+.folio .role-line {font-size:16px;margin-top:8px}
+.tools-line {display:flex;flex-wrap:wrap;gap:4px 18px;border-top:1px solid var(--rule);margin-top:22px;padding-top:14px}
+.tools-line li.px-label {padding:0}
+.rob-shelf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.rob-shelf .book-art {height:clamp(180px,37vw,300px);width:auto;max-width:100%;object-fit:contain;margin:auto;box-shadow:0 8px 16px #0005}
+.rob-shelf figure:nth-child(-n+2) {text-align:center;padding-top:6px}
+.rob-shelf figure:nth-child(n+3) img {aspect-ratio:auto;max-height:365px;object-fit:contain}
+.fusion {margin-top:24px;background:#0b1017;padding:14px;text-align:center}
+.nasa-lead {margin:24px 0}
+.nasa-lead ul {columns:1}
+.nasa-lead button.group {display:grid;grid-template-columns:45% 1fr;align-items:center;gap:12px}.nasa-lead button.group>span:first-child {border-radius:6px}.nasa-lead .text-mist {font-size:15px}
+.nasa-story section p {max-width:68ch}
+.nasa-story section {border-top:1px solid var(--rule);padding-top:20px}
+.site-gallery {margin:22px 0 34px}
+.shot-controls,.shot-controls>div,.shot-strip {display:flex;align-items:center;gap:6px}
+.shot-controls {justify-content:space-between;margin-bottom:10px}
+.shot-controls button,.shot-controls span {font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.shot-controls button {padding:8px 11px;border-radius:5px}
+.shot-controls button[aria-pressed=true] {background:#e3ebf0;color:#15202c}
+.shot-controls>div:last-child button {font-size:22px;line-height:1}
+.site-gallery figure a {display:block;aspect-ratio:1200/833;background:#090f16;cursor:zoom-in}
+.shot-strip button {min-width:0;flex:1;aspect-ratio:1.45;border-radius:4px;overflow:hidden;opacity:.62}
+.shot-strip button:is(:hover,[aria-pressed=true]) {opacity:1}
+.shot-strip button[aria-pressed=true] {outline:2px solid #cadbea;outline-offset:2px}
+.story-detail {border-top:1px solid var(--rule);padding:16px 0}
+.story-detail summary {cursor:pointer;font-size:18px}
+.story-detail[open] summary {margin-bottom:16px}
+.story-detail .grid {display:block}
+.story-detail .grid>* {padding:10px 0}
+.story-detail .px-label {color:var(--ink);font-weight:600}
+.bob-story section:last-child .grid {display:flex;flex-wrap:wrap;border-top:1px solid var(--rule)}
+.bob-story section:last-child .grid>div {flex:1;padding:14px 0;min-width:105px}
+@media(max-width:540px){
+  .folio .text-mist,.story-lead {font-size:16px}
+  .folio .planet-mark,.bob-story>div:first-child>div:before {width:40px;height:40px}
+  .shot-controls button {padding:9px 6px}
+  .shot-strip {overflow:auto;padding:5px}
+  .shot-strip button {min-width:62px}
+  .rob-shelf {gap:10px}
+  .rob-shelf figure:nth-child(n+3) {grid-column:1/-1}
+}

@@ -7,8 +7,8 @@ import { WORK } from "../src/content/work.ts";
 
 test("the 'me' card says what Jeff asked for, with his photos", () => {
   assert.equal(ME_CARD.title, "Hi, I'm Jeff");
-  assert.match(ME_CARD.lead, /this is my portfolio website/i);
-  assert.match(ME_CARD.lead, /my road as a software engineer/i);
+  assert.match(ME_CARD.lead, /software engineer in Richmond/i);
+  assert.match(ME_CARD.lead, /VCU grad/i);
   assert.ok(ME_CARD.photos.length === 3);
   for (const p of ME_CARD.photos) {
     assert.ok(p.alt && p.alt.length > 10, `alt for ${p.src}`);

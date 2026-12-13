@@ -355,7 +355,7 @@ try {
     const r = await page.evaluate(`(() => { const d = document.querySelector("dialog[open]");
       return { t: d.querySelector("#me-title").textContent, text: d.textContent, imgs: d.querySelectorAll("img[alt]").length }; })()`);
     assert(r.t === "Hi, I'm Jeff", r.t);
-    assert(/my portfolio website and my road as a software engineer/.test(r.text), "lead text");
+    assert(/software engineer in Richmond and a VCU grad/.test(r.text), "lead text");
     assert(r.imgs === 3, `${r.imgs} photos`);
     await page.pressEscape();
     assert(await page.waitFor(`!document.querySelector("dialog[open]")`, 5000), "did not close");

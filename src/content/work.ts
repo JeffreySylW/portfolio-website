@@ -68,7 +68,7 @@ export const WORK: WorkEntry[] = [
     start: "2026-11",
     end: "2026-11",
     summary:
-      "A one-time micro-internship through VCU and Parker Dewey, about 10 hours. I rebuilt and cleaned up the WordPress website for author Rob Sheinkopf so it was ready for two new book releases in 2027. I redid the menu, built the Coming Soon and new-edition pages, made a Signed Copies page where readers can email Rob or pay by Venmo, and rebuilt the Giveaway page with a form for readers to upload their photo. I also reworked the Reviews and Author pages and fixed the header and menu on phones.",
+      "Rob wanted readers to find his books and order signed copies before two new releases in 2027. During a one-time micro-internship through VCU and Parker Dewey, I rebuilt his WordPress navigation, added book pages and made a photo submission form for his giveaway.",
     tools: ["WordPress", "CSS"],
     link: { href: "https://robsheinkopf-author.com", label: "Visit robsheinkopf-author.com" },
   },
@@ -109,7 +109,7 @@ export const WORK: WorkEntry[] = [
     dates: "Aug 2022 – May 2026",
     start: "2022-08",
     end: "2026-05",
-    summary: "Graduated Cum Laude. Dean's List for four semesters. NSBE member.",
+    summary: "I graduated cum laude and made the Dean’s List four semesters. I joined the National Society of Black Engineers and spent my last two years helping other students debug their first Java and Python programs.",
     tools: ["Data Structures", "Software Analysis & Testing", "Operating Systems"],
     place: "richmond",
     highlights: [
@@ -120,7 +120,7 @@ export const WORK: WorkEntry[] = [
         start: "2024-08",
         end: "2026-05",
         summary:
-          "TA for Introduction to Data Structures (CMSC 256, Java) and Computers and Programming (CMSC 210, Python). Ran office-hours debugging and grading, and mentored 150+ students; lab and test scores rose 20%.",
+          "I helped more than 150 students in introductory Python and Java data structures courses. In office hours we worked through bugs together. I also graded assignments. Lab and test scores rose 20%.",
       },
       {
         name: "DoD ASPIRE Capstone",
@@ -129,7 +129,7 @@ export const WORK: WorkEntry[] = [
         start: "2024-08",
         end: "2025-05",
         summary:
-          "Developed a multi-modal deep learning system for pedestrian detection, reaching 85% accuracy, with a custom preprocessing pipeline for fusing sensor inputs. Ran the project as two-week Agile sprints with daily stand-ups, hitting every milestone on schedule.",
+          "I wrote a Python pipeline to pair camera images with LiDAR point clouds for a pedestrian detection model. Our team worked in two-week sprints and met every project milestone.",
       },
     ],
   },

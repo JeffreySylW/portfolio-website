@@ -36,7 +36,7 @@ function PhotoGrid({ images, masonry, register, onOpen }: {
               className="group block w-full overflow-hidden border border-indigo text-left hover:border-lavender"
             >
               <span className={`relative block overflow-hidden bg-deep ${masonry ? "" : "aspect-[4/3]"}`} style={masonry ? { aspectRatio: `${g.width} / ${g.height}` } : undefined}>
-                <Image src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(min-width: 896px) 270px, 45vw" loading="lazy" className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+                <Image src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(min-width: 896px) 370px, 45vw" loading="lazy" className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
               </span>
               <span className="block px-2.5 py-2">
                 <span className="block text-[13px] font-semibold text-starlight">{g.name}</span>
@@ -113,13 +113,14 @@ export function NasaDeepDive({ onClose, returnFocusTo }: { onClose: () => void; 
         returnFocusTo?.focus();
         onClose();
       }}
-      className="deep-dialog px-frame m-auto max-h-[92dvh] w-[min(56rem,calc(100%-1rem))] overflow-y-auto bg-void p-5 text-starlight sm:p-8"
+      className="deep-dialog folio nasa-story m-auto max-h-[92dvh] w-[min(56rem,calc(100%-1rem))] overflow-y-auto bg-void p-5 text-starlight sm:p-8"
     >
       <div className="flex items-start justify-between gap-4">
         <button type="button" onClick={() => dialog.current?.close()} className="px-label order-2 shrink-0 py-2 text-[12px] text-starlight hover:text-lavender">
           Close &#x2715;
         </button>
         <div className="order-1">
+          <span className="planet-mark" aria-hidden="true" />
           <p className="px-label text-[12px] text-lavender">{NASA.role}</p>
           <h2 id="nasa-title" className="mt-2 font-display text-[34px] font-extrabold uppercase leading-none sm:text-[44px]">{NASA.org}</h2>
           <p id="nasa-dates" className="px-label mt-2 text-[12px] text-lavender">{NASA.dates}</p>
@@ -128,22 +129,23 @@ export function NasaDeepDive({ onClose, returnFocusTo }: { onClose: () => void; 
       <p className="mt-5 text-[16px] leading-[1.6] text-mist">{NASA.summary}</p>
       <p className="mt-3 text-[14px] text-lavender">{NASA.tools.join(" · ")}</p>
 
-      {SECTIONS.map((sec) => (
+      <div className="nasa-lead"><PhotoGrid images={GALLERY.slice(0,1)} masonry register={register} onOpen={setView} /></div>
+      {SECTIONS.filter(sec => !["My main project", "Problems and solutions", "Takeaway"].includes(sec.heading)).map((sec) => (
         <section key={sec.heading} className="mt-8">
-          <Heading>{sec.heading.toUpperCase()}</Heading>
+          <Heading>{sec.heading.replace("Side quest 1: wind tunnel surveillance system", "Video from the test section").replace("Side quest 2: cable labelling", "Tracing a cable across the lab").replace("Overview", "Designing the display").replace("What I learned", "Development tools")}</Heading>
           <div className="space-y-3 text-[16px] leading-[1.6] text-mist">
             {sec.paragraphs.map((p) => <p key={p}>{p}</p>)}
           </div>
           {SECTION_PHOTOS[sec.heading] && (
             <div className="mt-4">
-              <PhotoGrid images={inGroup(SECTION_PHOTOS[sec.heading])} masonry register={register} onOpen={setView} />
+              <PhotoGrid images={inGroup(SECTION_PHOTOS[sec.heading]).filter(g => g !== GALLERY[0])} masonry register={register} onOpen={setView} />
             </div>
           )}
         </section>
       ))}
 
       <section className="mt-8">
-        <Heading>PHOTOS AND FACILITIES TOURED</Heading>
+        <Heading>Facilities I toured</Heading>
         <PhotoGrid images={inGroup("tours")} register={register} onOpen={setView} />
       </section>
 
