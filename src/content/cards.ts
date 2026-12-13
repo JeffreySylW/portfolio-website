@@ -53,6 +53,8 @@ export const EXPERIENCE_CARDS = {
   sheinkopf: {
     ...fromRow("sheinkopf"),
     photos: [
+      { src: "/images/rob/book-cover.webp", width: 316, height: 475, alt: "A baseball resting in a glove on the cover of Rob Sheinkopf’s collection of family stories", caption: "Hey Mom, wanna have a catch?" },
+      { src: "/images/rob/baseball-imposters.jpg", width: 638, height: 957, alt: "Baseball cards over a floodlit field on Rob Sheinkopf’s second book", caption: "Baseball Imposters: The Dark Side of Fandom" },
       { src: "/images/rob/home.webp", width: 1280, height: 800, alt: "The Welcome page of robsheinkopf-author.com with the new menu across the top", caption: "Welcome page and menu" },
       { src: "/images/rob/signed-copies.webp", width: 1280, height: 800, alt: "The Signed Copies page showing the covers of both books", caption: "Signed Copies page" },
       { src: "/images/rob/giveaway.webp", width: 1280, height: 800, alt: "The Giveaway page with a headline, a photo of a reader and a How to enter button", caption: "Giveaway page" },

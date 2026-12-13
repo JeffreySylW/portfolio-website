@@ -80,8 +80,8 @@ export const WORK: WorkEntry[] = [
     dates: "Aug 2026 – present",
     start: "2026-08",
     summary:
-      "Engineered the software behind a real small-business site: a versioned JavaScript/CSS bundle on a live WordPress host, release safeguards, automated tests and a serverless AI chatbot.",
-    tools: ["JavaScript", "CSS", "Cloudflare Workers", "Anthropic API", "WordPress", "REST API", "Git"],
+      "I built an interactive JavaScript dashboard for Bob’s Amazon business. A Python pipeline combines inventory, sales and pricing reports from three platforms, flags low stock and checks proposed prices against product costs. I also shipped 75+ releases for his WordPress site and built a serverless chatbot to route sales leads.",
+    tools: ["Python", "JavaScript", "CSS", "Cloudflare Workers", "Anthropic API", "WordPress", "REST API", "Git"],
     place: "richmond",
     photo: { src: "/images/bob/after-home-hero.webp", alt: "Bob The Tech Guy home page after the rebuild" },
     deep: "bob",
@@ -95,8 +95,8 @@ export const WORK: WorkEntry[] = [
     start: "2025-05",
     end: "2025-08",
     summary:
-      "Built a MATLAB-based GUI to replace and extend a LabVIEW tool for real-time UDP data from wind-tunnel test sensors. It connects to the ARTIE server and displays 42 tags event-driven, through a dropdown on each of its 22 value slots.",
-    tools: ["MATLAB", "Python", "UDP", "Git"],
+      "I built a MATLAB interface for test engineers to monitor wind tunnel sensors in real time. Configurable fields let them display more than twice as many readings at once as the previous LabVIEW tool.",
+    tools: ["MATLAB", "Python", "UDP unicast", "Git"],
     place: "hampton",
     photo: { src: "/images/tours/national-transonic-facility.webp", alt: "The National Transonic Facility wind tunnel at NASA Langley" },
     deep: "nasa",

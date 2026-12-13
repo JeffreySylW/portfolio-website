@@ -21,29 +21,25 @@ export const SECTIONS: Section[] = [
   {
     heading: "Overview",
     paragraphs: [
-      "I spent summer 2025 as a Software Engineering Intern in the FODS department at NASA Langley Research Center, working with wind-tunnel test data and the software engineers who monitor it.",
+      "During my Amentum internship at NASA Langley, I proposed interface upgrades in team design sessions and reviewed functional and non-functional requirements with clients and test engineers.",
     ],
   },
   {
     heading: "My main project",
     paragraphs: [
-      "I built a GUI for ARTIE (ASCII real-time data export): a MATLAB-based client to replace or enhance the LabVIEW tool for the real-time UDP data stream.",
-      "MATLAB is more powerful (math and analysis toolboxes), easier to maintain long term, more versatile for deployment and integration with other languages, and presents data more dynamically with a more customizable display. LabVIEW is solely a graphical programming environment and does not use code in the traditional sense, which made porting the existing functionality over difficult.",
+      "The old display had a fixed set of readings. I built a MATLAB client that lets engineers choose which signals to follow and change them as a test runs.",
     ],
   },
   {
     heading: "How it works",
     paragraphs: [
-      "Sensors in the wind tunnel capture pressure, temperature and more as analog signals, and the data acquisition system (DAS) converts them to digital.",
-      "The Connector packages the data and sends it as a one-way UDP stream across the secure network boundary (a data diode). The ARTIE Server is the central hub, making live data available through UDP Unicast and OPC UA.",
-      "My client GUI connects to the ARTIE server and subscribes to the channels, so test engineers can monitor the test in real time.",
+      "The data acquisition system digitizes analog sensor readings such as pressure and temperature. My work started at the receiving end. I wrote a UDP listener that unpacked the incoming unicast packets and updated the corresponding fields as each packet arrived.",
     ],
   },
   {
     heading: "Problems and solutions",
     paragraphs: [
-      "Problem: the original LabVIEW GUI had only about 10 tag/value slots, reserved for POSIX time, sequence number and tags 1-8, with no room for modularity. The UDP packet has roughly 42 individual tags and values.",
-      "Solution: the MATLAB GUI has about 22 tag/value slots. That is not enough for all 42 on its own, but each slot has a dropdown, so the user can select any of the 42 tags and its value field updates dynamically.",
+      "There were more measurements in the stream than the screen could show. I separated signal selection from the display layout so engineers could monitor different combinations without changing the code.",
     ],
   },
   {
@@ -71,10 +67,7 @@ export const SECTIONS: Section[] = [
   {
     heading: "What I learned",
     paragraphs: [
-      "MATLAB: I picked it up quickly thanks to its OOP similarity to Java and C++, and built a fully functional GUI using .fig files.",
-      "Network architecture: I researched the Unicast data diode network, secure data flow and the need for client interfaces.",
-      "Real-time data pipelines: I experimented with packet listeners, then connected, unpacked and parsed live UDP packets for seamless GUI updates.",
-      "UI/UX understanding. Key skills: GUI development (MATLAB), UDP networking, real-time data parsing, interfacing with secure networks, UI/UX development.",
+      "I tried different packet listeners while learning MATLAB and used Python scripts to automate data processing. I tracked the application changes in Git.",
     ],
   },
   {

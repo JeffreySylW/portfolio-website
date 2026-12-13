@@ -154,7 +154,27 @@ export function BobCaseFile({
           </section>
 
           <section className="mb-10">
-            <Label n="02">COMMUNICATION</Label>
+            <Label n="02">AMAZON OPERATIONS</Label>
+            <div className="space-y-3 text-[16px] leading-[1.6] text-mist">
+              <p>Bob and his wife used to check three separate tools to decide what to reorder and which prices to review. I built a Python pipeline that combines exports from Seller Central, 3PMercury and SmartRepricer into one interactive JavaScript dashboard.</p>
+              <p>They can filter tasks by priority, category and frequency. The pricing tool checks product costs and price limits before recommending changes. Automating pricing reviews and reorder alerts saves the business over $4,000 a month.</p>
+            </div>
+            <p className="mt-5 mb-3 text-sm text-lavender">Dashboard demos with sample data. Open either image for a closer look.</p>
+            {[
+              { id: "priorities", height: 810, alt: "Priorities dashboard with filters and a ranked list of stock and pricing tasks", caption: "Priorities · A sold-out item and a price below break-even move to the top of the queue." },
+              { id: "stock", height: 902, alt: "Stock watch with days to the next storage fee and remaining days of supply", caption: "Stock watch · Compare storage deadlines with sales pace, inbound units and days of stock left." },
+            ].map(({ id, height, alt, caption }) => (
+              <figure key={id} className="mb-5 overflow-hidden border border-indigo">
+                <a className="block focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-indigo" href={`/images/bob/ops-${id}.png`} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size ${id} dashboard in a new tab`}>
+                  <Image src={`/images/bob/ops-${id}.png`} width={1140} height={height} unoptimized alt={alt} className="block h-auto w-full cursor-zoom-in" />
+                </a>
+                <figcaption className="px-3 py-2 text-sm text-mist">{caption}</figcaption>
+              </figure>
+            ))}
+          </section>
+
+          <section className="mb-10">
+            <Label n="03">COMMUNICATION</Label>
             <div className="grid gap-3 sm:grid-cols-2">
               {COMMUNICATION.map((c) => (
                 <div key={c.title} className="border border-indigo bg-deep px-4 py-4">
@@ -166,7 +186,7 @@ export function BobCaseFile({
           </section>
 
           <section className="mb-10">
-            <Label n="03">DEVELOPMENT LIFECYCLE</Label>
+            <Label n="04">DEVELOPMENT LIFECYCLE</Label>
             <ol className="grid gap-2 sm:grid-cols-4">
               {PIPELINE.map((s, i) => (
                 <li
@@ -183,7 +203,7 @@ export function BobCaseFile({
           </section>
 
           <section className="mb-10">
-            <Label n="04">TOOLING</Label>
+            <Label n="05">TOOLING</Label>
             <div className="grid gap-3 sm:grid-cols-3">
               {TOOLING.map((t) => (
                 <div key={t.name} className="border border-indigo px-4 py-3">
@@ -196,7 +216,7 @@ export function BobCaseFile({
           </section>
 
           <section className="mb-10">
-            <Label n="05">THE WORK</Label>
+            <Label n="06">THE WORK</Label>
             <div className="grid gap-6 md:grid-cols-[1fr_1px_1fr] md:gap-5">
               <Side side="before" title="BEFORE" note="The old site" />
               <div aria-hidden="true" className="h-px bg-indigo md:h-auto md:w-px" />
@@ -205,7 +225,7 @@ export function BobCaseFile({
           </section>
 
           <section className="mb-10">
-            <Label n="06">RESULTS</Label>
+            <Label n="07">RESULTS</Label>
             <div className="grid gap-3 sm:grid-cols-3">
               {RESULTS.map((r) => (
                 <div key={r.label} className="border border-indigo px-4 py-4">

@@ -121,7 +121,9 @@ export function ExperienceCard({ id, onClose, returnFocusTo }: { id: CardId; onC
                 alt={p.alt}
                 loading="lazy"
                 decoding="async"
-                className="block aspect-[4/3] h-auto w-full bg-deep object-cover object-top"
+                className={p.height > p.width
+                  ? "block h-72 w-full bg-deep object-contain p-3 sm:h-80"
+                  : "block aspect-[4/3] h-auto w-full bg-deep object-cover object-top"}
               />
               <figcaption className="px-label px-3 py-2 text-[12px] text-lavender">{p.caption}</figcaption>
             </figure>

@@ -10,11 +10,11 @@ export const CARD = {
   dates: "AUG 2026 – PRESENT",
   title: "Freelance Software Engineer",
   summary:
-    "Engineered the software behind a real small-business site: a versioned JavaScript/CSS bundle on a live WordPress host, release safeguards, automated tests and a serverless AI chatbot. Now building Bob's e-commerce system.",
+    "I built an interactive JavaScript dashboard for Bob’s Amazon business. A Python pipeline combines inventory, sales and pricing reports from three platforms, flags low stock and checks proposed prices against product costs. I also shipped 75+ releases for his WordPress site and built a serverless chatbot to route sales leads.",
   stats: [
     { label: "VERSIONED RELEASES", text: "75+" },
   ] as { label: string; value?: number; text?: string }[],
-  tags: ["JAVASCRIPT", "CSS", "CLOUDFLARE WORKERS", "ANTHROPIC API", "WORDPRESS", "REST API", "GIT"],
+  tags: ["PYTHON", "JAVASCRIPT", "CSS", "CLOUDFLARE WORKERS", "ANTHROPIC API", "WORDPRESS", "REST API", "GIT"],
 };
 
 export const CLIENT = [
@@ -41,6 +41,7 @@ export const PIPELINE = [
 ] as { label: string; detail: string; test?: boolean }[];
 
 export const TOOLING = [
+  { name: "Python and JavaScript", detail: "Python processes marketplace exports into JSON. The dashboard filters tasks by priority, category and frequency." },
   { name: "CSS / JS bundle", detail: "One versioned stylesheet and script, served from a CDN (jsDelivr) to every page." },
   { name: "WordPress REST API", detail: "Scripted, reversible content updates with every page backed up first." },
   { name: "node:test", detail: "Automated unit tests covering the transforms, styles and AI helper." },
